@@ -24,7 +24,8 @@ personal y decide para qué se usan. <strong>Lumière Autómata</strong> desarro
 
 <h2>2. Datos que maneja la aplicación</h2>
 <ul>
-  <li><strong>Identificación laboral:</strong> nombre, código de empleado, puesto y centro de trabajo.</li>
+  <li><strong>Identificación laboral:</strong> nombre, código de empleado, puesto, centro de trabajo y fechas de
+      ingreso y baja.</li>
   <li><strong>Plantillas faciales:</strong> series de números calculadas a partir del rostro, usadas únicamente para
       reconocer a la persona al registrar su asistencia en un dispositivo de la empresa. Son datos biométricos. <strong>La
       aplicación no guarda ni envía fotografías del rostro.</strong> Se crean al dar de alta a la persona, solo después de su
@@ -35,7 +36,11 @@ personal y decide para qué se usan. <strong>Lumière Autómata</strong> desarro
   <li><strong>Ubicación al registrar:</strong> coordenadas y precisión del dispositivo en el momento de cada entrada o
       salida, para confirmar que se hizo en el centro de trabajo. Si no hay señal o permiso, se registra sin ubicación; en
       ese caso, o si la medida es muy imprecisa, el registro queda marcado para que la empresa lo revise. La aplicación no sigue la ubicación en segundo plano.</li>
-  <li><strong>Consentimientos:</strong> la fecha, el dispositivo y la versión del texto que la persona aceptó.</li>
+  <li><strong>Consentimientos:</strong> la fecha, el dispositivo y la versión del texto que la persona aceptó, y la fecha
+      en que lo revocó, si lo hizo.</li>
+  <li><strong>Lo que la empresa captura en su portal:</strong> turnos, vacaciones, faltas justificadas, incapacidades, decisiones
+      sobre horas extra y correcciones a los registros, con su motivo. Una bitácora guarda los cambios hechos en el portal, con el
+      valor anterior.</li>
   <li><strong>Datos del dispositivo vinculado:</strong> el nombre que le puso la empresa, la versión de la aplicación y las
       fechas en que se vinculó, se conectó por última vez y se desvinculó.</li>
 </ul>
@@ -59,23 +64,36 @@ autoridad competente lo requiera conforme a la ley.</p>
 
 <h2>6. Conservación y eliminación</h2>
 <p>Las plantillas faciales se eliminan cuando la persona causa baja, cuando revoca su consentimiento o cuando la empresa lo
-solicita; en cada dispositivo, la próxima vez que se conecta. Si el servidor no acepta un alta por
-otro motivo, como un código repetido, esa alta y su plantilla se quedan en el dispositivo donde se hizo hasta que un supervisor la
-corrige o la descarta, o hasta que se desvincula. Los registros de asistencia se conservan por el tiempo que exijan las obligaciones laborales de la empresa.</p>
+solicita; en cada dispositivo, la próxima vez que se conecta. El número de parecido
+de cada entrada y salida no se borra con la plantilla: forma parte del registro.</p>
+<p><strong>Lo que hoy no se borra del servidor.</strong> Los registros de asistencia, sus correcciones, los consentimientos y la
+bitácora no se borran. Tampoco se borra a una persona que ya tiene registros, correcciones o consentimientos: al causar baja se
+eliminan sus plantillas y sale de los dispositivos en su siguiente conexión, pero su nombre, código, puesto y fechas se quedan en el
+servidor. Corregir un nombre tampoco lo quita de la bitácora. Hoy no hay un plazo definido para borrar o hacer anónimos estos
+datos.</p>
+<p>Si el servidor no acepta un alta, por ejemplo por un código repetido, esa alta, con los datos de la persona y su plantilla
+facial, se queda en el dispositivo donde se hizo para que un supervisor la corrija. Se borra de él cuando se corrige y el servidor la
+acepta, cuando se descarta, al desvincular el dispositivo o, si nadie la corrige, en la primera sincronización después de 90 días.
+Ese plazo cuenta desde la primera sincronización posterior al rechazo. Si el rechazo fue porque la persona causó baja o revocó su
+consentimiento, se borra enseguida.</p>
 <p>El dispositivo donde se hizo un registro conserva una copia, con su hora y su ubicación, durante tres días, aunque
 ya se haya enviado: sirve para sugerir la salida y no repetir un registro. Se borra la primera vez que el dispositivo se
 sincroniza con el servidor pasado ese plazo.</p>
-<p>Los registros sin enviar se quedan en el dispositivo hasta que se envían. Los que el servidor no aceptó se quedan con su
+<p>Los registros sin enviar se quedan en el dispositivo hasta que se envían. Si esperaban un alta que se borró por el plazo
+anterior, pasan a ser registros no aceptados, con su propio plazo. Los que el servidor no aceptó se quedan con su
 ubicación y el motivo durante 90 días desde el rechazo, para que la empresa pueda capturarlos a mano, y se borran en la primera
 sincronización pasado ese plazo.</p>
 <p>Al desvincular un dispositivo se borran de él los datos y las plantillas del personal y los registros ya enviados; solo
-quedan los que no se enviaron o el servidor no aceptó. Esos no llevan el nombre de la persona, salvo que su alta nunca haya
-llegado al servidor. Un dispositivo desvinculado ya no se sincroniza: los conserva hasta que se vuelve a vincular, y entonces se
-aplican los plazos anteriores, o hasta que se desinstala la aplicación. Al desinstalar la aplicación se borra todo.</p>
+quedan los que no se enviaron o el servidor no aceptó. Los
+registros no aceptados llevan el nombre y el código de la persona en el motivo solo si su alta se borró sin que el servidor la aceptara: al
+desvincular o por el plazo de 90 días. Un dispositivo desvinculado ya no se sincroniza: los conserva hasta que se vuelve a vincular, y entonces se
+aplican los plazos anteriores, o hasta que se desinstala la aplicación. Al desinstalar la aplicación se borra
+todo lo que guardaba en ese dispositivo, no lo que está en el servidor.</p>
 
 <h2 id="derechos">7. Tus derechos</h2>
 <p>Puedes solicitar el acceso, la rectificación o la cancelación de tus datos personales, oponerte a su tratamiento
-(derechos ARCO) o revocar tu consentimiento para el uso de tu plantilla facial. Dirige tu solicitud al área de Recursos
+(derechos ARCO) o revocar tu consentimiento para el uso de tu plantilla facial. Al revocarlo se elimina tu
+plantilla; los datos que hoy no se borran del servidor están en el punto 6. Dirige tu solicitud al área de Recursos
 Humanos de tu empresa, que es la responsable de tus datos, o a Lumière Autómata en
 <a href="mailto:clientservice@lumiereautomata.com">clientservice@lumiereautomata.com</a>. Si no consientes el uso de datos biométricos, tu empresa debe ofrecerte otra forma
 de registrar tu asistencia.</p>
