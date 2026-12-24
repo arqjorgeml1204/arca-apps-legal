@@ -14,7 +14,8 @@
 <p class="fecha">Última actualización: 24 de diciembre de 2026</p>
 
 <p>Presente Pro es una aplicación para Android con la que una empresa registra la asistencia de su personal:
-entradas, salidas y confirmación del tiempo de comida. Esta política explica qué datos maneja la aplicación y cómo se usan.
+entradas, salidas y confirmación del tiempo de comida. La empresa consulta y corrige
+esos registros en un portal web. Esta política explica qué datos manejan la aplicación y el portal, y cómo se usan.
 No está dirigida al público en general ni a menores de edad.</p>
 
 <h2>1. Quién es responsable de los datos</h2>
@@ -22,7 +23,7 @@ No está dirigida al público en general ni a menores de edad.</p>
 personal y decide para qué se usan. <strong>Lumière Autómata</strong> desarrolla y opera el servicio y trata esos datos
 únicamente por cuenta de esa empresa, como encargado.</p>
 
-<h2>2. Datos que maneja la aplicación</h2>
+<h2>2. Datos que se manejan</h2>
 <ul>
   <li><strong>Identificación laboral:</strong> nombre, código de empleado, puesto, centro de trabajo y fechas de
       ingreso y baja.</li>
@@ -39,10 +40,15 @@ personal y decide para qué se usan. <strong>Lumière Autómata</strong> desarro
   <li><strong>Consentimientos:</strong> la fecha, el dispositivo y la versión del texto que la persona aceptó, y la fecha
       en que lo revocó, si lo hizo.</li>
   <li><strong>Correcciones y horas extra:</strong> las correcciones a los registros y las decisiones sobre horas extra que la
-      empresa hace en su portal, con su justificación o nota.</li>
+      empresa hace en su portal, con su justificación o nota, quién las hizo y cuándo.</li>
   <li><strong>Otros datos laborales que el servicio puede guardar:</strong> turnos asignados, solicitudes y días de vacaciones,
       faltas justificadas e incapacidades, con su fecha y su nota o motivo.</li>
-  <li><strong>Bitácora:</strong> los cambios a los datos del personal, con el valor anterior.</li>
+  <li><strong>Bitácora:</strong> los cambios a los datos del personal, a los accesos y a la configuración de la empresa: quién los hizo,
+      cuándo, y el valor anterior y el nuevo.</li>
+  <li><strong>Usuarios del portal:</strong> correo, contraseña (el servidor guarda solo su huella, no la contraseña), segundo
+      factor de acceso si lo activan, y la empresa, el rol y los centros de trabajo a su cargo.</li>
+  <li><strong>Datos de la empresa:</strong> nombre, razón social, RFC y quién la dio de alta en el servicio. Si la empresa es una
+      persona física, son datos personales.</li>
   <li><strong>Datos del dispositivo vinculado:</strong> el nombre que le puso la empresa, la versión de la aplicación y las
       fechas en que se vinculó, se conectó por última vez y se desvinculó.</li>
 </ul>
@@ -51,7 +57,9 @@ imágenes se analizan en el propio dispositivo y se descartan al momento. La apl
 
 <h2>3. Para qué se usan</h2>
 <p>Exclusivamente para el registro de la jornada de trabajo y la administración de la asistencia de la empresa: horas
-trabajadas, tiempo extraordinario, retardos, faltas, vacaciones e incidencias. No se usan para publicidad ni para elaborar
+trabajadas, tiempo extraordinario, retardos, faltas, vacaciones e incidencias.
+Los datos de los usuarios del portal sirven para darles acceso y limitar lo que cada quien ve; los de la empresa, para
+identificarla. No se usan para publicidad ni para elaborar
 perfiles, y no se venden.</p>
 
 <h2>4. Dónde se guardan</h2>
@@ -74,6 +82,10 @@ eliminan sus plantillas y sale de los dispositivos en su siguiente conexión, pe
 servidor. Los turnos asignados, los días de vacaciones, las faltas justificadas y las incapacidades sí se pueden quitar, pero la
 bitácora conserva el valor anterior, incluido el motivo de una incapacidad. Corregir un nombre tampoco lo quita de la bitácora. Hoy no hay un plazo definido para borrar o hacer anónimos estos
 datos.</p>
+<p>A un usuario del portal, la empresa le puede quitar el acceso, pero hoy no hay una función para borrar su cuenta, ni para borrar
+los datos de la empresa o los de los dispositivos que se vincularon. Tampoco tienen un plazo definido.</p>
+<p>En la empresa de demostración, que sirve para probar la aplicación, los datos de las personas que se dan de alta, incluidas sus
+plantillas faciales y sus registros, se borran del servidor cada noche.</p>
 <p>Si el servidor no acepta un alta, por ejemplo por un código repetido, esa alta, con los datos de la persona y su plantilla
 facial, se queda en el dispositivo donde se hizo para que un supervisor la corrija. Se borra de él cuando se corrige y el servidor la
 acepta, cuando se descarta, al desvincular el dispositivo o, si nadie la corrige, en la primera sincronización después de 90 días.
