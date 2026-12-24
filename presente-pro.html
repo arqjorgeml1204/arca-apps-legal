@@ -38,9 +38,11 @@ personal y decide para qué se usan. <strong>Lumière Autómata</strong> desarro
       ese caso, o si la medida es muy imprecisa, el registro queda marcado para que la empresa lo revise. La aplicación no sigue la ubicación en segundo plano.</li>
   <li><strong>Consentimientos:</strong> la fecha, el dispositivo y la versión del texto que la persona aceptó, y la fecha
       en que lo revocó, si lo hizo.</li>
-  <li><strong>Lo que la empresa captura en su portal:</strong> turnos, vacaciones, faltas justificadas, incapacidades, decisiones
-      sobre horas extra y correcciones a los registros, con su motivo. Una bitácora guarda los cambios hechos en el portal, con el
-      valor anterior.</li>
+  <li><strong>Correcciones y horas extra:</strong> las correcciones a los registros y las decisiones sobre horas extra que la
+      empresa hace en su portal, con su justificación o nota.</li>
+  <li><strong>Otros datos laborales que el servicio puede guardar:</strong> turnos asignados, solicitudes y días de vacaciones,
+      faltas justificadas e incapacidades, con su fecha y su nota o motivo.</li>
+  <li><strong>Bitácora:</strong> los cambios a los datos del personal, con el valor anterior.</li>
   <li><strong>Datos del dispositivo vinculado:</strong> el nombre que le puso la empresa, la versión de la aplicación y las
       fechas en que se vinculó, se conectó por última vez y se desvinculó.</li>
 </ul>
@@ -66,10 +68,11 @@ autoridad competente lo requiera conforme a la ley.</p>
 <p>Las plantillas faciales se eliminan cuando la persona causa baja, cuando revoca su consentimiento o cuando la empresa lo
 solicita; en cada dispositivo, la próxima vez que se conecta. El número de parecido
 de cada entrada y salida no se borra con la plantilla: forma parte del registro.</p>
-<p><strong>Lo que hoy no se borra del servidor.</strong> Los registros de asistencia, sus correcciones, los consentimientos y la
-bitácora no se borran. Tampoco se borra a una persona que ya tiene registros, correcciones o consentimientos: al causar baja se
+<p><strong>Lo que hoy no se borra del servidor.</strong> Los registros de asistencia, sus correcciones, las decisiones sobre horas
+extra, las solicitudes de vacaciones, los consentimientos y la bitácora no se borran. Tampoco se borra a una persona que ya tiene registros, correcciones o consentimientos: al causar baja se
 eliminan sus plantillas y sale de los dispositivos en su siguiente conexión, pero su nombre, código, puesto y fechas se quedan en el
-servidor. Corregir un nombre tampoco lo quita de la bitácora. Hoy no hay un plazo definido para borrar o hacer anónimos estos
+servidor. Los turnos asignados, los días de vacaciones, las faltas justificadas y las incapacidades sí se pueden quitar, pero la
+bitácora conserva el valor anterior, incluido el motivo de una incapacidad. Corregir un nombre tampoco lo quita de la bitácora. Hoy no hay un plazo definido para borrar o hacer anónimos estos
 datos.</p>
 <p>Si el servidor no acepta un alta, por ejemplo por un código repetido, esa alta, con los datos de la persona y su plantilla
 facial, se queda en el dispositivo donde se hizo para que un supervisor la corrija. Se borra de él cuando se corrige y el servidor la
